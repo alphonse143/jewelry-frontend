@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'http://localhost:5137/api', // Matches backend auto-assigned port
+    // Vercel deployment points to Render backend
+    baseURL: import.meta.env.VITE_API_BASE_URL || 'https://jewelry-api-1.onrender.com/api',
 });
 
 api.interceptors.request.use(
