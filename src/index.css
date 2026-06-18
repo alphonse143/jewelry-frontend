@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-gold: #D4AF37;
+  --primary-gold-hover: #c4a132;
+  --sidebar-dark: #0f1115;
+  --bg-main: #fcfcfc;
+  --card-bg: #ffffff;
+  --text-primary: #111827;
+  --text-muted: #6b7280;
+  --border-light: #f3f4f6;
+  
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.06);
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Premium Card Styles */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-fast);
+}
+
+.card.hover-elevate:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Dark Sidebar Styling */
+.sidebar-wrapper {
+  background-color: var(--sidebar-dark);
+  border-right: none;
+  z-index: 1000;
+  transition: all 0.3s;
+  color: #a1a1aa;
+}
+
+.sidebar-brand {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-link {
+  color: #a1a1aa;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-link.active {
+  color: var(--primary-gold);
+  background-color: rgba(212, 175, 55, 0.1);
+  border-left-color: var(--primary-gold);
+}
+
+/* Top Navbar (Glassmorphism) */
+.top-navbar {
+  background: rgba(252, 252, 252, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  height: 64px;
+  z-index: 990;
+  left: 260px;
+  right: 0;
+  top: 0;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);
+  transition: var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: #000000;
+  border-color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.2);
+}
+
+.btn-gold {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  transition: var(--transition-fast);
+}
+
+.btn-gold:hover {
+  background-color: var(--primary-gold-hover);
+  border-color: var(--primary-gold-hover);
+  transform: translateY(-1px);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline-gold {
+  color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--primary-gold);
+  color: #ffffff;
+}
+
+/* Tables */
+.table {
+  vertical-align: middle;
+}
+
+.table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+}
+
+.table td {
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+}
+
+.table-hover tbody tr {
+  transition: var(--transition-fast);
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Generic Layout */
+.main-content {
+  margin-left: 260px;
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+/* Custom Search Input */
+.search-input {
+  background-color: var(--card-bg);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.search-input:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    margin-left: -260px;
+  }
+  .sidebar-wrapper.show {
+    margin-left: 0;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .top-navbar {
+    left: 0;
+  }
+}
