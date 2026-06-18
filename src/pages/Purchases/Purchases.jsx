@@ -138,7 +138,7 @@ const Purchases = () => {
 
     return (
         <div className="position-relative" style={{ minHeight: '80vh' }}>
-            <div className="d-flex justify-content-between align-items-end mb-4 pb-2">
+            <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-end mb-4 pb-2 gap-3">
                 <div>
                     <h2 className="fw-bold mb-1" style={{ letterSpacing: '-0.5px' }}>Transactions</h2>
                     <p className="text-muted mb-0" style={{ fontSize: '0.9rem' }}>Log and manage jewelry purchases.</p>
@@ -149,8 +149,8 @@ const Purchases = () => {
             </div>
 
             <div className="card p-0 overflow-hidden">
-                <div className="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-                    <div className="input-group" style={{ maxWidth: '300px' }}>
+                <div className="card-header bg-white border-bottom p-3 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
+                    <div className="input-group w-100" style={{ maxWidth: '400px' }}>
                         <span className="input-group-text bg-white border-end-0 text-muted ps-3"><Search size={16} /></span>
                         <input 
                             type="text" 

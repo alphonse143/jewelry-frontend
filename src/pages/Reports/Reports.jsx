@@ -111,7 +111,7 @@ const Reports = () => {
 
     return (
         <div className="position-relative" style={{ minHeight: '80vh' }}>
-            <div className="d-flex justify-content-between align-items-end mb-4 pb-2 d-print-none">
+            <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-end mb-4 pb-2 gap-3 d-print-none">
                 <div>
                     <h2 className="fw-bold mb-1" style={{ letterSpacing: '-0.5px' }}>Analytics & Reports</h2>
                     <p className="text-muted mb-0" style={{ fontSize: '0.9rem' }}>Generate tax-ready financial breakdowns.</p>
@@ -135,8 +135,8 @@ const Reports = () => {
             <div className="row g-4 mb-4 d-print-none">
                 <div className="col-lg-12">
                     <div className="card border-0 shadow-sm p-4 rounded-4">
-                        <div className="d-flex flex-wrap align-items-end gap-4">
-                            <div style={{ minWidth: '200px' }}>
+                        <div className="d-flex flex-column flex-sm-row flex-wrap align-items-start align-items-sm-end gap-3">
+                            <div className="w-100" style={{ maxWidth: '250px' }}>
                                 <label className="form-label text-muted fw-bold small text-uppercase" style={{ letterSpacing: '0.5px' }}><Filter size={14} className="me-1"/> Time Period</label>
                                 <select className="form-select bg-light border-0 shadow-none" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
                                     <option value="daily">Today's Activity</option>
@@ -147,11 +147,11 @@ const Reports = () => {
 
                             {filterType === 'custom' && (
                                 <>
-                                    <div style={{ minWidth: '150px' }}>
+                                    <div className="w-100" style={{ maxWidth: '200px' }}>
                                         <label className="form-label text-muted fw-bold small text-uppercase">Start Date</label>
                                         <input type="date" className="form-control bg-light border-0 shadow-none" value={startDate} onChange={e => setStartDate(e.target.value)} />
                                     </div>
-                                    <div style={{ minWidth: '150px' }}>
+                                    <div className="w-100" style={{ maxWidth: '200px' }}>
                                         <label className="form-label text-muted fw-bold small text-uppercase">End Date</label>
                                         <input type="date" className="form-control bg-light border-0 shadow-none" value={endDate} onChange={e => setEndDate(e.target.value)} />
                                     </div>
